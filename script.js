@@ -1,10 +1,17 @@
 const WHATSAPP_NUMBER = "254788245106";
-// Paste your exact Facebook & TikTok URLs below when ready:
-const TIKTOK_URL = "https://www.tiktok.com/";
+const TIKTOK_URL = "https://vm.tiktok.com/ZS9abq7yw4Vaq-uuzII/";
+// Paste the exact Facebook page URL below when ready:
 const FACEBOOK_URL = "https://www.facebook.com/";
 
-document.getElementById("tiktokAppLink").href = TIKTOK_URL;
-document.getElementById("facebookAppLink").href = FACEBOOK_URL;
+document.addEventListener("DOMContentLoaded", () => {
+  const tiktokLink = document.getElementById("tiktokAppLink");
+  const facebookLink = document.getElementById("facebookAppLink");
+  if (tiktokLink) tiktokLink.href = TIKTOK_URL;
+  if (facebookLink) facebookLink.href = FACEBOOK_URL;
+
+  renderGallery();
+  renderVideos();
+});
 
 function switchPage(page) {
   const isHome = page === "home";
@@ -18,25 +25,26 @@ function switchPage(page) {
 function goToBooking() {
   switchPage("home");
   setTimeout(() => {
-    document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    const bookSection = document.getElementById("book");
+    if (bookSection) bookSection.scrollIntoView({ behavior: "smooth" });
   }, 100);
 }
 
 // IMAGES FOLDER (images/)
 const photos = [
-  { title: "Neon Lounge Floor", caption: "Lighting & ceiling setup at Backyard", src: "images/45590.jpg" },
-  { title: "Backyard Crest Emblem", caption: "Gold brand mark & grill identity", src: "images/45583.jpg" },
-  { title: "The Ultimate Backyard Experience", caption: "Lounge & grill energy in Kisii", src: "images/45572.jpg" },
-  { title: "Executive Carwash (Coming Soon)", caption: "Backyard Lounge & Grill - Kisii", src: "images/45582.jpg" },
-  { title: "Table Setup & Spirits", caption: "Johnnie Walker Black Label & mixers", src: "images/45580.jpg" },
-  { title: "Featured Bottle Service", caption: "KES 15,000 bottle showcase", src: "images/45578.jpg" },
-  { title: "Premium Reserve Lineup", caption: "KES 50,000 & Hennessy V.S.O.P", src: "images/45570.jpg" },
-  { title: "Shisha & Nightlife", caption: "Lounge atmosphere & smoke", src: "images/45579.jpg" },
-  { title: "Lounge Booths & Hosts", caption: "Unwind at Backyard Lounge & Grill", src: "images/45573.jpg" }
+  { title: "Backyard Lounge Showcase 1", caption: "Backyard Lounge & Grill Kisii", src: "images/1797878252201.jpg" },
+  { title: "Backyard Lounge Showcase 2", caption: "Lounge & grill energy", src: "images/1797879139422.jpg" },
+  { title: "Backyard Lounge Showcase 3", caption: "VIP & bottle service", src: "images/1797879156681.jpg" },
+  { title: "Backyard Lounge Showcase 4", caption: "Evening vibes in Kisii", src: "images/1797879160916.jpg" },
+  { title: "Backyard Lounge Showcase 5", caption: "Tables & refreshments", src: "images/1797879187423.jpg" },
+  { title: "Backyard Lounge Showcase 6", caption: "Nightlife highlights", src: "images/1797879207982.jpg" },
+  { title: "Backyard Lounge Showcase 7", caption: "Pull up & unwind", src: "images/1797879257723.jpg" }
 ];
 
-const galleryGrid = document.getElementById("galleryGrid");
-if (galleryGrid) {
+function renderGallery() {
+  const galleryGrid = document.getElementById("galleryGrid");
+  if (!galleryGrid) return;
+
   galleryGrid.innerHTML = photos.map(p => `
     <div class="photo-card" onclick="openLightbox('${p.src}')">
       <div class="photo-wrap">
@@ -52,12 +60,18 @@ if (galleryGrid) {
 
 // VIDEOS FOLDER (videos/)
 const videos = [
-  { title: "Backyard Nightlife Highlight", caption: "Inside the lounge", src: "videos/clip1.mp4", poster: "images/45590.jpg" },
-  { title: "VIP Bottle Service", caption: "Weekend energy in Kisii", src: "videos/clip2.mp4", poster: "images/45572.jpg" }
+  {
+    title: "Backyard Nightlife Highlight",
+    caption: "Inside Backyard Lounge & Grill Kisii",
+    src: "videos/28aa1e0fb292b55d1c8537fcf61760ed_1797878519795.mp4",
+    poster: "images/1797878252201.jpg"
+  }
 ];
 
-const videoGrid = document.getElementById("videoGrid");
-if (videoGrid) {
+function renderVideos() {
+  const videoGrid = document.getElementById("videoGrid");
+  if (!videoGrid) return;
+
   videoGrid.innerHTML = videos.map(v => `
     <div class="photo-card video-card">
       <div class="photo-wrap">
