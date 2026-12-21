@@ -54,19 +54,13 @@ function renderGallery() {
   `).join("");
 }
 
-// VIDEOS FOLDER (videos/)
+// VIDEOS FOLDER (videos/) - Video 1 only
 const videos = [
   {
-    title: "Backyard Nightlife Highlight 1",
+    title: "Backyard Nightlife Highlight",
     caption: "Inside Backyard Lounge & Grill Kisii",
     src: "videos/28aa1e0fb292b55d1c8537fcf61760ed_1797878519795.mp4",
     poster: "images/1797878252201.jpg"
-  },
-  {
-    title: "Backyard Nightlife Highlight 2",
-    caption: "Weekend energy at Backyard",
-    src: "videos/8e6e9984c1034917c65b7c35498_EXACT_REST_OF_NAME.mp4",
-    poster: "images/1797879156681.jpg"
   }
 ];
 
@@ -77,7 +71,7 @@ function renderVideos() {
   videoGrid.innerHTML = videos.map(v => `
     <div class="photo-card video-card">
       <div class="photo-wrap">
-        <video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video>
+        <video src="${v.src}" poster="${v.poster}" controls playsinline preload="metadata"></video>
       </div>
       <div class="photo-info">
         <h4>${v.title}</h4>
