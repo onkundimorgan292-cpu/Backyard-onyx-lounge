@@ -1,13 +1,9 @@
 const WHATSAPP_NUMBER = "254788245106";
 const TIKTOK_URL = "https://vm.tiktok.com/ZS9abq7yw4Vaq-uuzII/";
-// Paste the exact Facebook page URL below when ready:
-const FACEBOOK_URL = "https://www.facebook.com/";
 
 document.addEventListener("DOMContentLoaded", () => {
   const tiktokLink = document.getElementById("tiktokAppLink");
-  const facebookLink = document.getElementById("facebookAppLink");
   if (tiktokLink) tiktokLink.href = TIKTOK_URL;
-  if (facebookLink) facebookLink.href = FACEBOOK_URL;
 
   renderGallery();
   renderVideos();
@@ -86,11 +82,17 @@ function renderVideos() {
 }
 
 function bookViaWhatsApp() {
-  const name = document.getElementById("guestName").value.trim() || "Guest";
-  const section = document.getElementById("sectionSelect").value;
-  const guests = document.getElementById("guests").value || "1";
-  const visitDate = document.getElementById("visitDate").value.trim() || "To be confirmed";
-  const notes = document.getElementById("notes").value.trim();
+  const nameInput = document.getElementById("guestName");
+  const sectionSelect = document.getElementById("sectionSelect");
+  const guestsInput = document.getElementById("guests");
+  const dateInput = document.getElementById("visitDate");
+  const notesInput = document.getElementById("notes");
+
+  const name = nameInput.value.trim() || "Guest";
+  const section = sectionSelect.value;
+  const guests = guestsInput.value || "1";
+  const visitDate = dateInput.value.trim() || "To be confirmed";
+  const notes = notesInput.value.trim();
 
   let text = `Hello Backyard Lounge & Grill Kisii! I'd like to book a table:\n` +
              `• Name: ${name}\n` +
@@ -100,6 +102,12 @@ function bookViaWhatsApp() {
   if (notes) text += `\n• Note: ${notes}`;
 
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+
+  nameInput.value = "";
+  sectionSelect.selectedIndex = 0;
+  guestsInput.value = "4";
+  dateInput.value = "";
+  notesInput.value = "";
 }
 
 function openLightbox(src) {
