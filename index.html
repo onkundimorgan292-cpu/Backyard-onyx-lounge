@@ -366,7 +366,7 @@
       height: 38px;
     }
 
-    /* GALLERY */
+    /* GALLERY & VIDEOS */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -381,13 +381,18 @@
       cursor: pointer;
     }
 
+    .photo-card.video-card {
+      cursor: default;
+    }
+
     .photo-wrap {
       height: 240px;
       background: #0d0d14;
       overflow: hidden;
     }
 
-    .photo-card img {
+    .photo-card img,
+    .photo-card video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -531,7 +536,7 @@
         </div>
       </div>
 
-      <button class="switch-cta" onclick="switchPage('menu')">View Menu, Photos &amp; TikTok/FB &rarr;</button>
+      <button class="switch-cta" onclick="switchPage('menu')">View Menu, Photos, Videos &amp; Socials &rarr;</button>
     </section>
 
     <section class="container">
@@ -611,7 +616,7 @@
     </section>
   </main>
 
-  <!-- ==================== PAGE 2: MENU, GALLERY & SOCIAL APPS ==================== -->
+  <!-- ==================== PAGE 2: MENU, GALLERY, VIDEOS & SOCIAL APPS ==================== -->
   <section class="page-view" id="page-menu">
     <div class="container">
       <div class="section-head">
@@ -669,11 +674,19 @@
         </div>
       </div>
 
+      <!-- PHOTO GALLERY -->
       <div class="section-head">
         <h2>Inside the Lounge</h2>
         <p>Tap any photo to view full screen</p>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
+
+      <!-- LOUNGE VIDEOS (PAGE 2) -->
+      <div class="section-head" style="margin-top: 38px;">
+        <h2>Lounge Videos</h2>
+        <p>Tap play to watch highlights from the videos/ folder</p>
+      </div>
+      <div class="gallery-grid" id="videoGrid"></div>
 
       <button class="switch-cta" onclick="goToBooking()">&larr; Back to Booking Form</button>
     </div>
@@ -713,6 +726,7 @@
       }, 100);
     }
 
+    // IMAGES FOLDER (images/)
     const photos = [
       { title: "Neon Lounge Floor", caption: "Lighting & ceiling setup at Backyard", src: "images/45590.jpg" },
       { title: "Backyard Crest Emblem", caption: "Gold brand mark & grill identity", src: "images/45583.jpg" },
@@ -737,6 +751,27 @@
         </div>
       </div>
     `).join("");
+
+    // VIDEOS FOLDER (videos/)
+    const videos = [
+      { title: "Backyard Nightlife Highlight", caption: "Inside the lounge", src: "videos/clip1.mp4", poster: "images/45590.jpg" },
+      { title: "VIP Bottle Service", caption: "Weekend energy in Kisii", src: "videos/clip2.mp4", poster: "images/45572.jpg" }
+    ];
+
+    const videoGrid = document.getElementById("videoGrid");
+    if (videoGrid) {
+      videoGrid.innerHTML = videos.map(v => `
+        <div class="photo-card video-card">
+          <div class="photo-wrap">
+            <video src="${v.src}" poster="${v.poster}" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="photo-info">
+            <h4>${v.title}</h4>
+            <p>${v.caption}</p>
+          </div>
+        </div>
+      `).join("");
+    }
 
     function bookViaWhatsApp() {
       const name = document.getElementById("guestName").value.trim() || "Guest";
